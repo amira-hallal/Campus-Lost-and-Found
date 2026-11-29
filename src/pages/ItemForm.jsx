@@ -309,7 +309,7 @@ export default function ItemForm() {
             <button
               type="submit"
               disabled={saving}
-              className="disabled:opacity-60 w-full bg-brand-800dark:bg-brand-500 text-white dark:text-night-950 py-4 rounded-lg font-bold flex items-center justify-center gap-2 hover:bg-brand-700 dark:hover:bg-brand-400 transition"
+              className="disabled:opacity-60 w-full bg-brand-800 dark:bg-brand-500 text-white dark:text-night-950 py-4 rounded-lg font-bold flex items-center justify-center gap-2 hover:bg-brand-700 dark:hover:bg-brand-400 transition"
             >
               {saving ? <Loader2 size={20} className="animate-spin" /> : <Save size={20} />}
               {saving ? "Saving..." : isEditing ? "Save Changes" : "Submit Report"}
