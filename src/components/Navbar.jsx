@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import { Link, NavLink, useNavigate } from "react-router-dom";
 import { LogOut, Menu, Moon, Sun, X } from "lucide-react";
@@ -5,6 +6,7 @@ import { useAuth } from "../context/AuthContext";
 import { useTheme } from "../context/ThemeContext";
 import { useFeedback } from "../context/FeedbackContext";
 import { getInitials } from "../utils/format";
+import logo from "../assets/logo.png";
 
 const NAV_LINKS = [
   { to: "/", label: "Home", end: true },
@@ -45,14 +47,20 @@ export default function Navbar() {
     <header className="sticky top-0 z-40 border-b-2 border-line bg-cream/95 backdrop-blur dark:border-night-700 dark:bg-night-900/95">
       <nav
         aria-label="Main"
-        className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-4 sm:px-6"
+        className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6"
       >
+        {/* Logo */}
         <Link
           to="/"
           onClick={closeMenu}
-          className="text-base font-bold whitespace-nowrap text-brand-800 sm:text-xl dark:text-stone-50"
+          className="flex shrink-0 items-center"
+          aria-label="M.A.R.S Campus Lost and Found Home"
         >
-          M.A.R.S Campus Lost &amp; Found
+          <img
+            src={logo}
+            alt="M.A.R.S Campus Lost & Found"
+            className="h-12 w-auto max-w-[190px] object-contain sm:h-16 sm:max-w-[300px]"
+          />
         </Link>
 
         {/* Desktop links */}
