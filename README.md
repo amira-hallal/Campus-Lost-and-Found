@@ -1,3 +1,4 @@
+
 # M.A.R.S Campus-Lost-and-Found
 
 **Live site:** https://campus-lost-and-found-pink-six.vercel.app
@@ -197,3 +198,12 @@ All screenshots are in `docs/screenshots/`.
 | M2 | Sara Abdo | Designed the MongoDB database with Mongoose: User, Item, Location and Claim models and their relationships, the database connection, and a seed script that loads the Phase 1 mock data. Built the Locations and Claims API, including the claim workflow (approve, reject, withdraw) with ownership checks, and documented these routes in Swagger. |
 | M3 | Amira Hallal | Added user registration and login with bcrypt password hashing and JWTs; protected item routes and added ownership checks so users can only edit or delete their own reports; documented authentication in Swagger. |
 | M4 | Mariam Abadi | Connected the React pages to the API (`api/client.js`, `DataContext`, `AuthContext`), removed mock-data usage from the frontend, added loading, success and error feedback (`DataGate`, `FeedbackContext`, busy buttons, server validation messages), and updated the README. |
+
+
+## Technical Challenges
+
+
+**M2 (Sara Abdo):** The Phase 1 pages used number ids (item 1, location 3), but MongoDB uses its own long ids. To avoid breaking the frontend, I kept the number ids in every model and linked items, claims, users and locations through them with Mongoose virtuals. A second challenge was approving a claim: it also has to reject the other pending claims and mark the item as claimed, so the data stays consistent.
+
+
+**M4 (Mariam Abadi):** In Phase 1 every page changed data instantly in React state, but in Phase 2 each change has to wait for the API and can fail. To avoid rewriting every page, I kept the same function names in `DataContext` (`addItem`, `addClaim`, `updateClaimStatus`...) and made them call the API and return Promises, so pages only needed to add `await`, a busy button and an error message. A second challenge was that items and claims only store user ids, so to show names like "Posted by" I load each user once from `/api/users/:id` and remember it. I also had to map the server's validation errors to the right form fields (for example the API's `title` is the form's `name`) so users see the message next to the correct input.
