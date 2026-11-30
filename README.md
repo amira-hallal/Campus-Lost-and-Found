@@ -1,7 +1,9 @@
 
 # M.A.R.S Campus-Lost-and-Found
 
-**Live site:** https://campus-lost-and-found-pink-six.vercel.app
+**Live Website:** https://campus-lost-and-found-fawn.vercel.app
+
+**API Documentation:** https://campus-lost-and-found-6wlb.onrender.com/api-docs
 
 React + Tailwind CSS + React Router frontend, with an Express + MongoDB API (Phase 2) in `server/`. The React app reads and saves all data through the API.
 
