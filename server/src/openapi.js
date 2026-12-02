@@ -248,7 +248,7 @@ export const openApiDocument = {
     description: "Local development" 
   },
   {
-    url: "https://campus-lost-and-found-6wib.onrender.com",
+    url: "https://campus-lost-and-found-6wlb.onrender.com",
     description: "Production",
   },
 ],
