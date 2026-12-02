@@ -242,8 +242,16 @@ export const openApiDocument = {
       "API for reporting and finding lost items around campus. Local item data resets when the server restarts.",
   },
 
-  servers: [{ url: "http://localhost:4000", description: "Local development" }],
-
+  servers: [
+  { 
+    url: "http://localhost:4000",
+    description: "Local development" 
+  },
+  {
+    url: "https://campus-lost-and-found-6wib.onrender.com",
+    description: "Production",
+  },
+],
   tags: [
     {
       name: "Authentication",
